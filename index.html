@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>每日活动打卡</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone-app">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow" id="headerKicker">今天</p>
+          <h1 id="headerTitle">每日记录</h1>
+        </div>
+        <button class="today-button" id="jumpTodayButton" type="button">今天</button>
+      </header>
+
+      <section class="app-page is-active" id="todayPage" aria-label="今日记录">
+        <div class="date-card">
+          <div>
+            <span id="todayWeek">周二</span>
+            <strong id="todayDate">2026年6月2日</strong>
+          </div>
+          <div class="progress-badge">
+            <span id="todayDoneCount">0</span>
+            <small>完成</small>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h2>选择活动</h2>
+          <span id="todayActionHint">点进去记录细节</span>
+        </div>
+        <div class="activity-cards" id="todayActivityCards"></div>
+      </section>
+
+      <section class="app-page" id="recordPage" aria-label="活动记录">
+        <button class="back-button" id="backToTodayButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+          返回
+        </button>
+
+        <div class="record-hero" id="recordHero"></div>
+
+        <form class="record-form" id="recordForm">
+          <div id="recordFields"></div>
+          <label class="field">
+            <span>记录备注</span>
+            <textarea id="recordNote" rows="4" placeholder="写一点完成情况、感受或下次计划"></textarea>
+          </label>
+          <div class="record-actions">
+            <button class="primary-button" type="submit">保存记录</button>
+            <button class="ghost-button" id="clearRecordButton" type="button">清除这天记录</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="app-page" id="calendarPage" aria-label="日历">
+        <div class="calendar-top">
+          <button class="icon-button" id="prevMonthButton" type="button" aria-label="上个月">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <h2 id="monthTitle">2026年6月</h2>
+          <button class="icon-button" id="nextMonthButton" type="button" aria-label="下个月">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="weekdays" aria-hidden="true">
+          <span>一</span>
+          <span>二</span>
+          <span>三</span>
+          <span>四</span>
+          <span>五</span>
+          <span>六</span>
+          <span>日</span>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+
+        <div class="day-detail">
+          <div class="section-title">
+            <h2 id="selectedDateTitle">当天记录</h2>
+            <span id="selectedDateCount">0项</span>
+          </div>
+          <div class="day-actions">
+            <button class="primary-button" id="addSelectedDayRecordButton" type="button">给这天补记</button>
+            <button class="ghost-button" id="editSelectedDayButton" type="button">修改这天</button>
+          </div>
+          <div class="record-list" id="selectedDayRecords"></div>
+        </div>
+      </section>
+
+      <section class="app-page" id="activitiesPage" aria-label="活动管理">
+        <div class="section-title">
+          <h2>我的活动</h2>
+          <button class="text-button" id="seedDemoButton" type="button">加入示例</button>
+        </div>
+
+        <form class="activity-form" id="activityForm">
+          <label class="field">
+            <span>活动名称</span>
+            <input id="activityName" type="text" placeholder="健身、打羽毛球、练习英语" maxlength="16" required />
+          </label>
+          <div class="field-grid">
+            <label class="field">
+              <span>记录模板</span>
+              <select id="activityType">
+                <option value="fitness">健身</option>
+                <option value="badminton">羽毛球</option>
+                <option value="english">英语学习</option>
+                <option value="custom">普通活动</option>
+              </select>
+            </label>
+            <label class="field color-field">
+              <span>颜色</span>
+              <input id="activityColor" type="color" value="#2f7d6d" />
+            </label>
+          </div>
+          <button class="primary-button" type="submit">添加活动</button>
+        </form>
+
+        <div class="manage-list" id="activityList"></div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="页面切换">
+        <button class="nav-button is-active" type="button" data-page="today">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 11 12 4l8 7" />
+            <path d="M6 10v10h12V10" />
+          </svg>
+          <span>今日</span>
+        </button>
+        <button class="nav-button" type="button" data-page="calendar">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8 2v4M16 2v4M3 10h18" />
+            <rect x="3" y="5" width="18" height="19" rx="3" />
+          </svg>
+          <span>日历</span>
+        </button>
+        <button class="nav-button" type="button" data-page="activities">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>活动</span>
+        </button>
+      </nav>
+    </main>
+
+    <template id="emptyTemplate">
+      <div class="empty-state">
+        <svg viewBox="0 0 80 80" aria-hidden="true">
+          <rect x="17" y="16" width="46" height="52" rx="9" />
+          <path d="M28 31h24M28 43h18M28 55h22" />
+          <circle cx="58" cy="19" r="8" />
+          <path d="M58 15v8M54 19h8" />
+        </svg>
+        <p>还没有记录。先添加活动，再从今日页面开始。</p>
+      </div>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
